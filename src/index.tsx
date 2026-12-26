@@ -51,7 +51,7 @@ import {
 } from "react-icons/fa";
 
 const styleText = `
-.deckygram {
+.deckygram-native {
   --sg-bg: #090d12;
   --sg-surface: #111b22;
   --sg-surface-2: #1a2630;
@@ -65,6 +65,7 @@ const styleText = `
   color: var(--sg-text);
   background: linear-gradient(180deg, #060a0f 0%, #0b1016 100%);
   font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 14px;
 }
 
 .deckygram * { box-sizing: border-box; }
@@ -995,6 +996,8 @@ const styleText = `
 }
 
 .deckygram-title {
+  color: #edf4f3 !important;
+  font-size: 16px !important;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -1055,7 +1058,7 @@ function uiScale(element: HTMLElement, windowed: boolean) {
   if (!view) return 1;
   let scale = windowed
     ? view.innerHeight / DECK_SCREEN_HEIGHT
-    : element.getBoundingClientRect().width / DECK_PANEL_WIDTH;
+    : element.clientWidth / DECK_PANEL_WIDTH;
   // A tall QAM on a big screen can stay narrow, so its height counts as well.
   if (!windowed && view.innerHeight >= 1100) scale = Math.max(scale, view.innerHeight / DECK_SCREEN_HEIGHT);
   return Math.round(Math.min(2.2, Math.max(1, scale)) * 100) / 100;
@@ -2074,7 +2077,7 @@ function Content({ windowChat, closeWindow, closeHandle }: ContentProps = {}) {
     const view = root.ownerDocument.defaultView;
     // Steam changes the space it gives on resolution and UI-scale changes, not always with a resize event.
     const applyScale = () => {
-      if (!root.isConnected || (!windowChat && root.getBoundingClientRect().width < 80)) return;
+      if (!root.isConnected || (!windowChat && root.clientWidth < 80)) return;
       const next = String(uiScale(root, Boolean(windowChat)));
       if (root.style.getPropertyValue("--dg-scale") !== next) root.style.setProperty("--dg-scale", next);
     };
