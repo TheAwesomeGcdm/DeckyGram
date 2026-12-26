@@ -52,19 +52,18 @@ import {
 
 const styleText = `
 .deckygram-native {
-  --sg-bg: #090d12;
-  --sg-surface: #111b22;
-  --sg-surface-2: #1a2630;
-  --sg-line: rgba(154, 171, 178, 0.18);
-  --sg-text: #edf4f3;
-  --sg-muted: #9fb2b8;
-  --sg-accent: #6fe4ee;
-  --sg-accent-2: #8d60ef;
-  --sg-warm: #f4b35a;
+  --sg-bg: var(--color-background, transparent);
+  --sg-surface: var(--color-background-soft, transparent);
+  --sg-surface-2: var(--color-background-alt, var(--color-background-hover, transparent));
+  --sg-line: var(--color-border, rgba(127, 127, 127, 0.25));
+  --sg-text: #fff;
+  --sg-muted: #fff;
+  --sg-accent: var(--color-accent, var(--decky-focus-ring-color, #1a9fff));
+  --sg-warm: var(--color-warning, #f4b35a);
   min-height: 420px;
   color: var(--sg-text);
-  background: linear-gradient(180deg, #060a0f 0%, #0b1016 100%);
-  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  background: var(--sg-bg);
+  font-family: inherit;
   font-size: 14px;
 }
 
@@ -72,16 +71,12 @@ const styleText = `
 .deckygram button,
 .deckygram input { font: inherit; }
 
-.deckygram-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 62px;
-  padding: 0 16px;
-  border-radius: 22px 22px 0 0;
-  background: linear-gradient(90deg, rgba(150, 105, 235, 0.96), rgba(101, 142, 197, 0.92));
-  border-bottom: 1px solid rgba(255,255,255,0.12);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
+.deckygram-native .sg-toolbar-title,
+.deckygram-native .sg-list-heading,
+.deckygram-native .sg-chat-row :is(strong, span) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  opacity: 1 !important;
 }
 
 .brand-mark,
@@ -122,13 +117,13 @@ const styleText = `
   display: flex;
   flex-direction: column;
   min-height: 420px;
-  background: linear-gradient(180deg, rgba(16, 21, 27, 0.96), rgba(12, 18, 24, 0.98));
+  background: var(--sg-bg);
 }
 
 .chat-list {
   flex: 1;
   overflow-y: auto;
-  background: rgba(18, 24, 30, 0.98);
+  background: var(--sg-surface);
 }
 
 .chat-row {
@@ -148,7 +143,7 @@ const styleText = `
 
 .chat-row:hover,
 .chat-row:focus-visible {
-  background: rgba(108, 166, 242, 0.09);
+  background: color-mix(in srgb, var(--sg-accent) 10%, transparent);
   outline: none;
 }
 
@@ -163,8 +158,8 @@ const styleText = `
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: linear-gradient(180deg, rgba(98, 210, 219, 0.9), rgba(82, 151, 183, 0.72));
-  color: #16252b;
+  background: var(--sg-surface-2);
+  color: var(--sg-accent);
   font-size: 17px;
   font-weight: 800;
 }
@@ -201,8 +196,8 @@ const styleText = `
   height: 20px;
   padding: 0 6px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #ffbd6b, #e8913c);
-  color: #1a1200;
+  background: var(--sg-accent);
+  color: var(--sg-bg);
   font-size: 11px;
   font-weight: 800;
 }
@@ -222,7 +217,7 @@ const styleText = `
   max-height: min(58vh, 440px);
   overflow-y: auto;
   padding: 10px 12px;
-  background: rgba(18, 24, 30, 0.96);
+  background: var(--sg-surface);
 }
 
 .message {
@@ -230,15 +225,15 @@ const styleText = `
   padding: 8px 10px 7px;
   border: 1px solid var(--sg-line);
   border-radius: 10px;
-  background: rgba(30, 40, 46, 0.9);
+  background: var(--sg-surface-2);
   overflow-wrap: anywhere;
 }
 
 .message.incoming { align-self: flex-start; }
 .message.outgoing {
   align-self: flex-end;
-  border-color: rgba(95, 206, 216, 0.42);
-  background: rgba(20, 52, 58, 0.95);
+  border-color: var(--sg-accent);
+  background: color-mix(in srgb, var(--sg-accent) 24%, var(--sg-surface));
 }
 
 .message p {
@@ -278,9 +273,9 @@ const styleText = `
   min-width: 0;
   height: 40px;
   padding: 0 12px;
-  border: 1px solid rgba(145, 165, 171, 0.18);
+  border: 1px solid var(--sg-line);
   border-radius: 8px;
-  background: rgba(9, 14, 18, 0.9);
+  background: var(--sg-bg);
   color: var(--sg-text);
   outline: none;
   font-size: 14px;
@@ -331,7 +326,7 @@ const styleText = `
   display: flex;
   flex-direction: column;
   gap: 6px;
-  color: #dfeaf0;
+  color: var(--sg-text);
   font-size: 12px;
 }
 
@@ -387,7 +382,7 @@ const styleText = `
 
 @media (max-width: 380px) {
   .auth-screen { padding: 18px 12px; }
-  .deckygram-header { padding: 0 10px; }
+  .sg-toolbar { padding: 0 6px; }
   .chat-row { gap: 8px; padding-left: 10px; padding-right: 10px; }
 }
 
@@ -395,7 +390,7 @@ const styleText = `
   appearance: none;
   border: 0;
   border-radius: 8px;
-  background: rgba(95, 206, 216, 0.12);
+  background: color-mix(in srgb, var(--sg-accent) 12%, transparent);
   color: var(--sg-text);
   cursor: pointer;
   font-weight: 600;
@@ -412,7 +407,7 @@ const styleText = `
   padding: 9px 14px;
   border-radius: 0;
   border-bottom: 1px solid var(--sg-line);
-  background: rgba(16, 22, 28, 0.8);
+  background: var(--sg-surface);
   text-align: left;
 }
 
@@ -420,8 +415,8 @@ const styleText = `
   min-height: 40px;
   border: 0;
   border-radius: 8px;
-  color: #132321 !important;
-  background: linear-gradient(180deg, #68dfe9, #4ab7bf);
+  color: var(--sg-text) !important;
+  background: var(--sg-accent);
   font-size: 14px;
   font-weight: 700;
 }
@@ -429,8 +424,8 @@ const styleText = `
 .send-button {
   min-width: 84px;
   min-height: 40px;
-  color: #102225 !important;
-  background: linear-gradient(180deg, #68dfe9, #4ab7bf);
+  color: var(--sg-text) !important;
+  background: var(--sg-accent);
 }
 
 /* Padding must count inside widths, or full-width rows overflow and Steam scrolls the panel sideways. */
@@ -443,7 +438,12 @@ const styleText = `
   display: flex;
   align-items: center;
   gap: 6px;
+  min-height: 54px;
+  padding: 0 8px;
   margin-bottom: 8px;
+  border: 1px solid var(--sg-line);
+  border-radius: 12px;
+  background: var(--sg-surface);
 }
 
 .sg-toolbar-title {
@@ -493,14 +493,14 @@ const styleText = `
   width: 100%;
   min-width: 0;
   padding: 10px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid var(--sg-line);
   border-radius: 6px;
   cursor: pointer;
 }
 
 .sg-chat-row.sg-focused {
-  background: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+  background: color-mix(in srgb, var(--sg-accent) 18%, transparent);
+  box-shadow: 0 0 0 2px var(--sg-accent);
 }
 
 .sg-unread {
@@ -516,7 +516,7 @@ const styleText = `
   text-align: center;
 }
 
-.sg-unread.muted { background: rgba(255, 255, 255, 0.28); }
+.sg-unread.muted { background: var(--sg-surface-2); }
 
 .sg-version { text-align: center; }
 
@@ -539,6 +539,7 @@ const styleText = `
   padding: 0 4px;
   overflow-y: auto;
   overflow-anchor: none;
+  background: var(--sg-bg);
 }
 
 .sg-chat-stack {
@@ -553,7 +554,7 @@ const styleText = `
   margin: 10px 0 6px;
   padding: 2px 10px;
   border-radius: 10px;
-  background: rgba(0, 0, 0, 0.28);
+  background: var(--sg-surface-2);
   font-size: 11px;
   opacity: 0.85;
 }
@@ -574,7 +575,7 @@ const styleText = `
 .sg-chat-message.incoming {
   align-self: flex-start;
   border-bottom-left-radius: 4px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(72, 36, 92, 0.92);
 }
 
 .sg-chat-message.outgoing {
@@ -587,7 +588,7 @@ const styleText = `
   align-self: center;
   max-width: 92%;
   border-radius: 10px;
-  background: rgba(0, 0, 0, 0.22);
+  background: var(--sg-surface);
   font-size: 11px;
   text-align: center;
   opacity: 0.85;
@@ -765,12 +766,12 @@ const styleText = `
   min-width: 0;
   padding: 4px;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--sg-surface);
 }
 
 .sg-shots-item.sg-focused {
-  background: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+  background: color-mix(in srgb, var(--sg-accent) 18%, transparent);
+  box-shadow: 0 0 0 2px var(--sg-accent);
 }
 
 .sg-shots-item img {
@@ -858,7 +859,7 @@ const styleText = `
   margin-bottom: 8px;
   padding: 8px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--sg-surface);
 }
 
 .sg-stickers-header {
@@ -899,8 +900,8 @@ const styleText = `
 }
 
 .sg-sticker.sg-focused {
-  background: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+  background: color-mix(in srgb, var(--sg-accent) 18%, transparent);
+  box-shadow: 0 0 0 2px var(--sg-accent);
 }
 
 .sg-sticker img {
@@ -917,7 +918,7 @@ const styleText = `
   padding: 4px 8px;
   border-left: 3px solid;
   border-radius: 4px;
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--sg-surface);
   font-size: 12px;
 }
 
@@ -996,7 +997,7 @@ const styleText = `
 }
 
 .deckygram-title {
-  color: #edf4f3 !important;
+  color: #fff !important;
   font-size: 16px !important;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -1193,7 +1194,7 @@ type MessageResult = {
 
 // Kept equal to package.json by tests; comparing it with the backend's version shows when Steam is
 // still running an older panel after an update.
-const PANEL_VERSION = "0.26.0";
+const PANEL_VERSION = "0.26.2";
 
 const getState = callable<[], TelegramState>("get_state");
 const getVersion = callable<[], string>("get_version");
@@ -2850,7 +2851,6 @@ function Content({ windowChat, closeWindow, closeHandle }: ContentProps = {}) {
                           display: "block",
                           marginTop: 3,
                           overflow: "hidden",
-                          opacity: 0.72,
                           textOverflow: "ellipsis",
                           whiteSpace: "nowrap",
                         }}>
